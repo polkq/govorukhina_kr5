@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лента событий</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Лента событий</h1>
+            <p>Управление событиями</p>
+        </header>
+
+        <main>
+            <div class="controls">
+                <button class="btn-primary" onclick="toggleCreateForm()">+ Создать событие</button>
+                <button class="btn-secondary" onclick="loadEvents()">Обновить</button>
+                <div class="filters">
+                    <select id="filterType" onchange="loadEvents()">
+                        <option value="">Все типы</option>
+                        <option value="project">Проект</option>
+                        <option value="meeting">Встреча</option>
+                        <option value="release">Релиз</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="createForm" class="form-container" style="display: none;">
+                <h2>Создать новое событие</h2>
+                <form id="eventForm" onsubmit="createEvent(event)">
+                    <div class="form-group">
+                        <label for="title">Название события *</label>
+                        <input type="text" id="title" name="title" required placeholder="Введите название события">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Описание *</label>
+                        <textarea id="description" name="description" required placeholder="Введите описание события" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="type">Тип события *</label>
+                            <select id="type" name="type" required>
+                                <option value="">Выберите тип</option>
+                                <option value="project">Проект</option>
+                                <option value="meeting">Встреча</option>
+                                <option value="release">Релиз</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="date">Дата *</label>
+                            <input type="date" id="date" name="date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="author">Автор</label>
+                        <input type="text" id="author" name="author" placeholder="Имя автора (необязательно)">
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Создать</button>
+                        <button type="button" class="btn-secondary" onclick="toggleCreateForm()">Отмена</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="message" class="message" style="display: none;"></div>
+
+            <div id="eventsContainer">
+                <div class="loading">Загрузка событий...</div>
+            </div>
+
+            <div id="pagination" class="pagination" style="display: none;"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
